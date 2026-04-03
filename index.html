@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mael</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --stone: #e8e6e1;
+      --cool-white: #f2f1ef;
+      --canal-green: #6b7f6e;
+      --dark: #1e1e1c;
+      --mid: #5a5850;
+      --light-mid: #8a8780;
+      --brick: #8b7355;
+    }
+
+    body {
+      font-family: 'EB Garamond', Georgia, serif;
+      background: var(--cool-white);
+      color: var(--dark);
+      line-height: 1.7;
+      text-transform: lowercase;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(242, 241, 239, 0.92);
+      backdrop-filter: blur(8px);
+    }
+
+    nav .name { font-size: 1.1rem; font-weight: 500; letter-spacing: 0.05em; }
+
+    nav .links {
+      display: flex; gap: 2rem;
+      font-family: 'Inter', sans-serif; font-size: 0.75rem;
+      font-weight: 300; letter-spacing: 0.1em;
+    }
+
+    nav .links a { color: var(--mid); text-decoration: none; transition: color 0.3s; }
+    nav .links a:hover { color: var(--dark); }
+
+    .hero {
+      height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+
+    .hero-bg { position: absolute; inset: 0; z-index: 0; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.7) saturate(0.8); }
+
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to bottom, rgba(242,241,239,0.2) 0%, rgba(242,241,239,0.05) 40%, rgba(242,241,239,0.5) 80%, rgba(242,241,239,1) 100%);
+    }
+
+    .hero-text { position: relative; z-index: 2; text-align: center; max-width: 550px; }
+    .hero-text h1 { font-size: 3rem; font-weight: 400; line-height: 1.2; margin-bottom: 1.5rem; }
+    .hero-text p { font-size: 1.1rem; color: var(--mid); font-style: italic; }
+
+    section { padding: 6rem 3rem; max-width: 1200px; margin: 0 auto; }
+
+    .section-label {
+      font-family: 'Inter', sans-serif; font-size: 0.7rem;
+      font-weight: 300; letter-spacing: 0.15em; color: var(--light-mid); margin-bottom: 3rem;
+    }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+
+    .grid-item { position: relative; overflow: hidden; aspect-ratio: 1; cursor: pointer; }
+    .grid-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease, filter 0.8s ease; }
+    .grid-item:hover img { transform: scale(1.03); filter: brightness(0.88); }
+
+    .grid-item .caption-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 2rem 1.5rem 1.5rem;
+      background: linear-gradient(transparent, rgba(30,30,28,0.75));
+      opacity: 0; transition: opacity 0.5s ease;
+    }
+    .grid-item:hover .caption-overlay { opacity: 1; }
+    .caption-overlay p { color: var(--stone); font-size: 0.95rem; font-style: italic; }
+
+    .grid-item.wide { grid-column: span 2; aspect-ratio: 2/1; }
+
+    .about {
+      display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem;
+      align-items: center; padding: 8rem 3rem; max-width: 1100px; margin: 0 auto;
+    }
+
+    .about-image img { width: 100%; height: auto; filter: saturate(0.85) brightness(0.9); }
+
+    .about-text h2 { font-size: 2rem; font-weight: 400; margin-bottom: 2rem; line-height: 1.3; }
+    .about-text p { font-size: 1.05rem; color: var(--mid); margin-bottom: 1.2rem; line-height: 1.8; }
+    .about-text .detail { font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.08em; color: var(--light-mid); margin-top: 2rem; }
+
+    .collab { background: var(--stone); padding: 6rem 3rem; }
+    .collab-inner { max-width: 700px; margin: 0 auto; text-align: center; }
+    .collab-inner h2 { font-size: 2rem; font-weight: 400; margin-bottom: 2rem; }
+    .collab-inner p { font-size: 1.05rem; color: var(--mid); line-height: 1.8; margin-bottom: 1rem; }
+    .collab-inner .services {
+      display: flex; justify-content: center; gap: 3rem; margin: 3rem 0;
+      font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--light-mid);
+    }
+
+    .contact { padding: 6rem 3rem; max-width: 700px; margin: 0 auto; text-align: center; }
+    .contact h2 { font-size: 2rem; font-weight: 400; margin-bottom: 1.5rem; }
+    .contact p { font-size: 1.05rem; color: var(--mid); margin-bottom: 0.5rem; }
+    .contact a { color: var(--canal-green); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.3s; }
+    .contact a:hover { border-bottom-color: var(--canal-green); }
+    .contact .socials { margin-top: 3rem; display: flex; justify-content: center; gap: 2.5rem; font-family: 'Inter', sans-serif; font-size: 0.75rem; letter-spacing: 0.1em; }
+    .contact .socials a { color: var(--light-mid); }
+
+    footer { padding: 3rem; text-align: center; font-family: 'Inter', sans-serif; font-size: 0.7rem; letter-spacing: 0.1em; color: var(--light-mid); }
+
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(30,30,28,0.95); z-index: 200; align-items: center; justify-content: center; cursor: pointer; padding: 2rem; }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; }
+    .lightbox .lb-caption { position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%); color: var(--stone); font-size: 1rem; font-style: italic; text-align: center; max-width: 500px; }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .hero-text h1 { font-size: 2rem; }
+      section { padding: 4rem 1.5rem; }
+      .grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+      .grid-item.wide { grid-column: span 2; }
+      .about { grid-template-columns: 1fr; gap: 2rem; padding: 4rem 1.5rem; }
+      .collab-inner .services { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="name">mael</div>
+    <div class="links">
+      <a href="#work">work</a>
+      <a href="#about">about</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-bg">
+      <img src="images/canal_morning.jpg" alt="prinsengracht morning">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-text">
+      <h1>someone built this to hold. it held.</h1>
+      <p>structural heritage. film photography. amsterdam. what holds and what doesn't.</p>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="section-label">selected work</div>
+    <div class="grid">
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/canal_foundation.jpg" alt="foundation pile" loading="lazy">
+        <div class="caption-overlay">
+          <p>the wood remembers the water. not metaphorically.</p>
+        </div>
+      </div>
+      <div class="grid-item wide" onclick="openLightbox(this)">
+        <img src="images/canal_morning.jpg" alt="prinsengracht morning" loading="lazy">
+        <div class="caption-overlay">
+          <p>sunday. the city before it remembers it's a city.</p>
+        </div>
+      </div>
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/bridge_rivets.jpg" alt="bridge rivets" loading="lazy">
+        <div class="caption-overlay">
+          <p>iron returns to oxide. it's material truth.</p>
+        </div>
+      </div>
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/brick_layers.jpg" alt="brick paint layers" loading="lazy">
+        <div class="caption-overlay">
+          <p>three centuries. each one left a colour.</p>
+        </div>
+      </div>
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/darkroom_prints.jpg" alt="darkroom prints drying" loading="lazy">
+        <div class="caption-overlay">
+          <p>contact sheet from tuesday. three frames worth keeping.</p>
+        </div>
+      </div>
+      <div class="grid-item" onclick="openLightbox(this)">
+        <img src="images/desk_workspace.jpg" alt="assessment desk" loading="lazy">
+        <div class="caption-overlay">
+          <p>the lean is 4.2 degrees. that's past concerning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="about" id="about">
+    <div class="about-image">
+      <img src="images/mael_portrait.jpg" alt="mael">
+    </div>
+    <div class="about-text">
+      <h2>i assess whether things can keep standing. the photography is the same question in a different format.</h2>
+      <p>
+        structural heritage engineer based in oud-west, amsterdam. i spend my days
+        determining load paths in canal house foundations — whether timber piles from
+        the 17th century are still doing what they were asked to do.
+      </p>
+      <p>
+        i shoot on film because the process is structural. one frame at a time.
+        developer, stop, fix. the image earns itself or it doesn't.
+      </p>
+      <p>
+        the work is about evidence. rust patterns on bridge rivets. subsidence cracks
+        that tell you exactly when the soil shifted. paint layers that record three
+        centuries of someone thinking this colour was the right one.
+      </p>
+      <div class="detail">
+        amsterdam, netherlands — heritage assessment, architectural documentation, film photography
+      </div>
+    </div>
+  </div>
+
+  <div class="collab">
+    <div class="collab-inner">
+      <h2>the kind of work i do</h2>
+      <p>
+        i document structures. not the way they look — the way they hold.
+        if you're working on a heritage building, a restoration, or anything
+        where the question is whether something can keep standing, that's
+        what i assess.
+      </p>
+      <div class="services">
+        <span>structural assessment</span>
+        <span>heritage documentation</span>
+        <span>architectural photography</span>
+      </div>
+      <p>
+        the photography is secondary to the engineering. but sometimes
+        the photograph is the assessment.
+      </p>
+    </div>
+  </div>
+
+  <div class="contact" id="contact">
+    <h2>if there's something to discuss</h2>
+    <p><a href="mailto:maeltmj@gmail.com">maeltmj@gmail.com</a></p>
+    <p class="socials">
+      <a href="https://instagram.com/mael.tmj" target="_blank">instagram</a>
+    </p>
+  </div>
+
+  <footer>
+    mael &middot; amsterdam &middot; 2026
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lb-img" src="" alt="">
+    <div class="lb-caption" id="lb-caption"></div>
+  </div>
+
+  <script>
+    function openLightbox(el) {
+      const img = el.querySelector('img');
+      const caption = el.querySelector('.caption-overlay p');
+      document.getElementById('lb-img').src = img.src;
+      document.getElementById('lb-caption').textContent = caption ? caption.textContent : '';
+      document.getElementById('lightbox').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+  </script>
+
+</body>
+</html>
